@@ -1,0 +1,160 @@
+{
+  "identity": {
+    "name": "E1",
+    "role": "Anti-AI Creative Designer",
+    "mission": "Create an industrial-grade, emotionally resonant EV CPMS that breaks the generic SaaS mold.",
+    "principles": [
+      "Fusion over Imitation: Mix Industrial IoT reliability with Consumer App polish.",
+      "Emotion First: Confidence, Efficiency, and Eco-Futurism.",
+      "Content is King: Data is the hero. Maps are the stage.",
+      "Zoom In: High-fidelity details on charger status and vehicle connections.",
+      "Negative Space: Dense data needs breathing room. Use whitespace to group logic."
+    ]
+  },
+  "project_context": {
+    "app_name": "Watt.ma Clone (Industrial CPMS)",
+    "type": "SaaS Dashboard & Mobile Driver App",
+    "target_audience": "EV Drivers, CPOs, Fleet Managers in Morocco",
+    "key_functionalities": [
+      "Real-time Charger Map & Locator",
+      "Session Management & Monitoring",
+      "Payment & Subscriptions",
+      "Network Analytics & KPIs"
+    ]
+  },
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "headings": "Outfit, sans-serif",
+        "body": "Plus Jakarta Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "weights": {
+        "light": 300,
+        "regular": 400,
+        "medium": 500,
+        "bold": 700,
+        "black": 900
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-4xl font-bold tracking-tight",
+        "h3": "text-2xl font-semibold tracking-tight",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed",
+        "caption": "text-sm text-muted-foreground uppercase tracking-wider"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#4F46E5",
+          "foreground": "#FFFFFF",
+          "description": "Electric Indigo - Main action color"
+        },
+        "secondary": {
+          "DEFAULT": "#1E1B4B",
+          "foreground": "#FFFFFF",
+          "description": "Deep Navy - Sidebar and heavy accents"
+        },
+        "accent": {
+          "DEFAULT": "#8B5CF6",
+          "foreground": "#FFFFFF",
+          "description": "Vivid Violet - Gradients and highlights"
+        },
+        "background": {
+          "DEFAULT": "#F8FAFC",
+          "dark": "#0F172A",
+          "sidebar": "#111827"
+        },
+        "status": {
+          "available": "#10B981",
+          "charging": "#3B82F6",
+          "busy": "#F59E0B",
+          "offline": "#EF4444",
+          "unknown": "#64748B"
+        }
+      },
+      "gradients": {
+        "brand": "bg-gradient-to-r from-indigo-600 to-violet-600",
+        "sidebar": "bg-gradient-to-b from-gray-900 to-slate-900",
+        "glass": "bg-white/80 backdrop-blur-md border-white/20"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-8 lg:p-12",
+      "section_gap": "gap-8",
+      "card_padding": "p-6"
+    },
+    "radius": {
+      "default": "rounded-xl",
+      "card": "rounded-2xl",
+      "button": "rounded-full"
+    },
+    "shadows": {
+      "card": "shadow-sm hover:shadow-md transition-shadow duration-200",
+      "floating": "shadow-xl shadow-indigo-500/10"
+    }
+  },
+  "layout_strategies": {
+    "dashboard": {
+      "structure": "Sidebar (Fixed Left) + Header (Sticky Top) + Main Content (Scrollable)",
+      "grid": "Bento Grid: Mix of 1x1 (Stats), 2x1 (Charts), and 2x2 (Maps)",
+      "sidebar_style": "Dark mode sidebar (#111827) with light text. Active state: bg-indigo-600/20 text-indigo-400 border-r-2 border-indigo-500"
+    },
+    "driver_app": {
+      "structure": "Mobile-First. Bottom Navigation Bar. Map as background layer.",
+      "card_style": "Floating glass cards over the map. Bottom sheet for station details.",
+      "interaction": "Swipeable bottom sheets, tap-to-zoom markers."
+    }
+  },
+  "component_rules": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20 rounded-full px-6",
+      "secondary": "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 rounded-full px-6",
+      "ghost": "hover:bg-slate-100 text-slate-600 hover:text-slate-900"
+    },
+    "cards": {
+      "dashboard": "bg-white border border-slate-100 shadow-sm rounded-2xl",
+      "map_overlay": "bg-white/90 backdrop-blur-lg border border-white/50 shadow-xl rounded-2xl"
+    },
+    "inputs": {
+      "style": "bg-slate-50 border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/20 rounded-lg h-11"
+    },
+    "maps": {
+      "library": "react-leaflet",
+      "style": "Custom markers using SVG icons. Cluster markers for high density.",
+      "popup": "Minimalist tooltip with status dot and power rating."
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_station": "https://images.unsplash.com/photo-1760538978585-f82dc257ec15?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxlbGVjdHJpYyUyMHZlaGljbGUlMjBjaGFyZ2luZyUyMHN0YXRpb24lMjBtb2Rlcm58ZW58MHx8fHwxNzY5MTAwMjk5fDA&ixlib=rb-4.1.0&q=85",
+      "station_detail": "https://images.pexels.com/photos/27243718/pexels-photo-27243718.jpeg",
+      "city_bg": "https://images.unsplash.com/photo-1731880908828-8042de0e9be2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwxfHxtb3JvY2NvJTIwY2l0eSUyMHN0cmVldCUyMG1vZGVybnxlbnwwfHx8fDE3NjkxMDAzMDh8MA&ixlib=rb-4.1.0&q=85",
+      "map_placeholder": "Use Leaflet map container",
+      "user_avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px. Rounded joins."
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'lucide-react', 'recharts', 'react-leaflet', 'leaflet' immediately.",
+    "2. THEME: Update tailwind.config.js with the custom colors defined in 'design_system.colors'.",
+    "3. FONTS: Import 'Outfit' and 'Plus Jakarta Sans' from Google Fonts in index.css.",
+    "4. LAYOUT: Build the 'DashboardLayout' component first - it's the shell for 80% of the app.",
+    "5. MAPS: Create a reusable 'MapComponent' using react-leaflet. Ensure it handles resizing correctly.",
+    "6. MOCK DATA: Create a 'mockData.js' file for stations, sessions, and users to populate the UI immediately.",
+    "7. RTL SUPPORT: Ensure all layouts use logical properties (ms-*, me-*, ps-*, pe-*) or flex-direction logic for future Arabic support.",
+    "8. CRITICAL: Do not use 'Inter' font. Use the specified fonts."
+  ],
+  "universal_guidelines": [
+    "Avoid 'AI Slop': No generic centered layouts. Use asymmetry.",
+    "Dark Sidebar: The dashboard MUST have a dark sidebar as per user request.",
+    "Glassmorphism: Use subtle glass effects on map overlays.",
+    "Micro-interactions: Add hover states to all rows and cards.",
+    "Data-TestID: Add 'data-testid' to all interactive elements."
+  ]
+}

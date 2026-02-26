@@ -1,0 +1,298 @@
+.App {
+    min-height: 100vh;
+}
+
+/* Leaflet Fix for React */
+.leaflet-default-icon-path {
+    background-image: url(https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png);
+}
+
+/* Loading States */
+.loading-shimmer {
+    animation: shimmer 2s infinite linear;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Charging Animation */
+.charging-pulse {
+    animation: charging-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes charging-pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 15px rgba(59, 130, 246, 0);
+    }
+}
+
+/* Battery Fill Animation */
+.battery-fill {
+    animation: battery-fill 2s ease-in-out infinite;
+}
+
+@keyframes battery-fill {
+    0% {
+        width: 0%;
+    }
+    50% {
+        width: 100%;
+    }
+    100% {
+        width: 0%;
+    }
+}
+
+/* Station Card Enter Animation */
+.station-enter {
+    animation: station-enter 0.3s ease-out forwards;
+}
+
+@keyframes station-enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Map Marker Pop Animation */
+.marker-pop {
+    animation: marker-pop 0.3s ease-out;
+}
+
+@keyframes marker-pop {
+    0% {
+        transform: scale(0);
+    }
+    70% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Gradient Border */
+.gradient-border {
+    position: relative;
+    background: white;
+    border-radius: 1rem;
+}
+
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #4F46E5, #8B5CF6);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* QR Code Container */
+.qr-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Success Checkmark Animation */
+.success-checkmark {
+    animation: checkmark 0.6s ease-out;
+}
+
+@keyframes checkmark {
+    0% {
+        transform: scale(0) rotate(-45deg);
+    }
+    50% {
+        transform: scale(1.2) rotate(-45deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* Session Timer */
+.session-timer {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+}
+
+/* Power Indicator */
+.power-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.power-bar {
+    width: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+}
+
+.power-bar.active {
+    background: linear-gradient(to top, #10B981, #34D399);
+}
+
+/* Responsive Map Container */
+.map-container {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 4rem);
+}
+
+@media (max-width: 768px) {
+    .map-container {
+        height: calc(100vh - 8rem);
+    }
+}
+
+/* Bottom Sheet */
+.bottom-sheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 1.5rem 1.5rem 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+    transform: translateY(100%);
+    transition: transform 0.3s ease-out;
+    z-index: 1000;
+}
+
+.bottom-sheet.open {
+    transform: translateY(0);
+}
+
+.bottom-sheet-handle {
+    width: 40px;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    margin: 0.75rem auto;
+}
+
+/* Connector Type Icons */
+.connector-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.connector-icon.ccs2 {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+    color: white;
+}
+
+.connector-icon.type2 {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: white;
+}
+
+.connector-icon.chademo {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: white;
+}
+
+.connector-icon.tesla {
+    background: linear-gradient(135deg, #EF4444, #DC2626);
+    color: white;
+}
+
+/* Filter Panel */
+.filter-panel {
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Price Display */
+.price-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+}
+
+/* Session Card */
+.session-card {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    border-radius: 1.5rem;
+    color: white;
+    padding: 1.5rem;
+}
+
+/* Energy Counter */
+.energy-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #10B981, #34D399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Payment Method Card */
+.payment-method-card {
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.payment-method-card:hover {
+    border-color: #e2e8f0;
+}
+
+.payment-method-card.selected {
+    border-color: #4F46E5;
+    background: #F5F3FF;
+}
+
+/* Subscription Badge */
+.subscription-badge {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.subscription-badge.premium {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+}
+
+.subscription-badge.enterprise {
+    background: linear-gradient(135deg, #1F2937, #111827);
+}

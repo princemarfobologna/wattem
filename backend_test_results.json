@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-01-22T18:03:35.361190",
+  "summary": {
+    "total_tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "success_rate": 100.0
+  },
+  "results": [
+    {
+      "test_name": "Health Check",
+      "success": true,
+      "details": "Service: wattsc-ev-cpms",
+      "timestamp": "2026-01-22T18:03:34.715585",
+      "response_data": null
+    },
+    {
+      "test_name": "Admin Login",
+      "success": true,
+      "details": "Role: admin, Token received",
+      "timestamp": "2026-01-22T18:03:34.977991",
+      "response_data": null
+    },
+    {
+      "test_name": "Stations List",
+      "success": true,
+      "details": "Found 7 stations in 6 cities",
+      "timestamp": "2026-01-22T18:03:35.033530",
+      "response_data": null
+    },
+    {
+      "test_name": "Station Details",
+      "success": true,
+      "details": "Station has 3 connectors",
+      "timestamp": "2026-01-22T18:03:35.074135",
+      "response_data": null
+    },
+    {
+      "test_name": "Admin Dashboard KPIs",
+      "success": true,
+      "details": "Stations: 7, Connectors: 15, Revenue: 0.0 MAD",
+      "timestamp": "2026-01-22T18:03:35.125095",
+      "response_data": null
+    },
+    {
+      "test_name": "Recent Sessions",
+      "success": true,
+      "details": "Found 0 recent sessions",
+      "timestamp": "2026-01-22T18:03:35.164005",
+      "response_data": null
+    },
+    {
+      "test_name": "User Profile",
+      "success": true,
+      "details": "Name: WATTSC Admin, Role: admin",
+      "timestamp": "2026-01-22T18:03:35.200222",
+      "response_data": null
+    },
+    {
+      "test_name": "Reference Data - Amenities",
+      "success": true,
+      "details": "Found 10 items",
+      "timestamp": "2026-01-22T18:03:35.244899",
+      "response_data": null
+    },
+    {
+      "test_name": "Reference Data - Connector Types",
+      "success": true,
+      "details": "Found 6 items",
+      "timestamp": "2026-01-22T18:03:35.281479",
+      "response_data": null
+    },
+    {
+      "test_name": "Reference Data - Payment Methods",
+      "success": true,
+      "details": "Found 5 items",
+      "timestamp": "2026-01-22T18:03:35.322169",
+      "response_data": null
+    },
+    {
+      "test_name": "Subscription Plans",
+      "success": true,
+      "details": "Available plans: free, basic, premium, enterprise",
+      "timestamp": "2026-01-22T18:03:35.361004",
+      "response_data": null
+    }
+  ]
+}

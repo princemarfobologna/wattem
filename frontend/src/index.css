@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Leaflet CSS - Required for maps */
+@import 'leaflet/dist/leaflet.css';
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+}
+
+code, pre {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+    :root {
+        /* WATTSC EV CPMS Design System */
+        --background: 210 40% 98%;
+        --foreground: 222 47% 11%;
+        
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        
+        /* Electric Indigo - Primary */
+        --primary: 243 75% 59%;
+        --primary-foreground: 0 0% 100%;
+        
+        /* Deep Navy - Secondary */
+        --secondary: 244 47% 20%;
+        --secondary-foreground: 0 0% 100%;
+        
+        /* Vivid Violet - Accent */
+        --accent: 258 90% 66%;
+        --accent-foreground: 0 0% 100%;
+        
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 16% 47%;
+        
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        
+        --border: 214 32% 91%;
+        --input: 214 32% 91%;
+        --ring: 243 75% 59%;
+        
+        /* Status Colors */
+        --status-available: 160 84% 39%;
+        --status-charging: 217 91% 60%;
+        --status-busy: 38 92% 50%;
+        --status-offline: 0 84% 60%;
+        --status-unknown: 215 16% 47%;
+        
+        /* Charts */
+        --chart-1: 243 75% 59%;
+        --chart-2: 160 84% 39%;
+        --chart-3: 38 92% 50%;
+        --chart-4: 258 90% 66%;
+        --chart-5: 0 84% 60%;
+        
+        --radius: 0.75rem;
+        
+        /* Sidebar */
+        --sidebar-bg: 220 26% 14%;
+        --sidebar-hover: 220 26% 20%;
+        --sidebar-active: 243 75% 59%;
+    }
+
+    .dark {
+        --background: 222 47% 11%;
+        --foreground: 210 40% 98%;
+        
+        --card: 220 26% 14%;
+        --card-foreground: 210 40% 98%;
+        
+        --popover: 220 26% 14%;
+        --popover-foreground: 210 40% 98%;
+        
+        --primary: 243 75% 59%;
+        --primary-foreground: 0 0% 100%;
+        
+        --secondary: 215 28% 17%;
+        --secondary-foreground: 210 40% 98%;
+        
+        --accent: 258 90% 66%;
+        --accent-foreground: 0 0% 100%;
+        
+        --muted: 215 28% 17%;
+        --muted-foreground: 215 20% 65%;
+        
+        --destructive: 0 62% 30%;
+        --destructive-foreground: 0 0% 100%;
+        
+        --border: 215 28% 17%;
+        --input: 215 28% 17%;
+        --ring: 243 75% 59%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Sidebar Styles */
+.sidebar {
+    background: linear-gradient(to bottom, #111827, #0f172a);
+}
+
+.sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 text-slate-400 rounded-lg transition-all duration-200;
+}
+
+.sidebar-item:hover {
+    @apply bg-white/5 text-white;
+}
+
+.sidebar-item.active {
+    @apply bg-indigo-600/20 text-indigo-400 border-r-2 border-indigo-500;
+}
+
+/* Status Badge Styles */
+.status-available {
+    @apply bg-emerald-100 text-emerald-700 border-emerald-200;
+}
+
+.status-charging {
+    @apply bg-blue-100 text-blue-700 border-blue-200;
+}
+
+.status-busy {
+    @apply bg-amber-100 text-amber-700 border-amber-200;
+}
+
+.status-offline {
+    @apply bg-red-100 text-red-700 border-red-200;
+}
+
+.status-faulted {
+    @apply bg-red-100 text-red-700 border-red-200;
+}
+
+/* Status Dot */
+.status-dot {
+    @apply w-2 h-2 rounded-full;
+}
+
+.status-dot.available {
+    @apply bg-emerald-500;
+}
+
+.status-dot.charging {
+    @apply bg-blue-500 animate-pulse;
+}
+
+.status-dot.busy {
+    @apply bg-amber-500;
+}
+
+.status-dot.offline {
+    @apply bg-red-500;
+}
+
+/* Card Hover Effects */
+.card-hover {
+    @apply transition-all duration-200 hover:shadow-md hover:-translate-y-0.5;
+}
+
+/* Map Styles */
+.leaflet-container {
+    @apply rounded-xl;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+    @apply rounded-xl shadow-lg border-0;
+}
+
+.leaflet-popup-content {
+    @apply m-0 p-0;
+}
+
+.leaflet-popup-tip {
+    @apply shadow-lg;
+}
+
+/* Custom Marker Styles */
+.custom-marker {
+    @apply flex items-center justify-center;
+}
+
+.marker-available {
+    background: #10B981;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+}
+
+.marker-charging {
+    background: #3B82F6;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+    animation: pulse 2s infinite;
+}
+
+.marker-busy {
+    background: #F59E0B;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+}
+
+.marker-offline {
+    background: #EF4444;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Glass Effect */
+.glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+}
+
+.glass-dark {
+    @apply bg-black/40 backdrop-blur-md border border-white/10;
+}
+
+/* Gradient Text */
+.gradient-text {
+    @apply bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent;
+}
+
+/* KPI Card Animation */
+.kpi-card {
+    @apply relative overflow-hidden;
+}
+
+.kpi-card::before {
+    content: '';
+    @apply absolute top-0 right-0 w-24 h-24 rounded-full opacity-10;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    transform: translate(30%, -30%);
+}
+
+/* Loading Skeleton */
+.skeleton {
+    @apply animate-pulse bg-slate-200 rounded;
+}
+
+/* Mobile Bottom Navigation */
+.mobile-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-4 py-2 z-50;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobile-nav-item {
+    @apply flex flex-col items-center gap-1 p-2 text-slate-500 transition-colors;
+}
+
+.mobile-nav-item.active {
+    @apply text-indigo-600;
+}
+
+/* Station Card */
+.station-card {
+    @apply bg-white rounded-2xl border border-slate-100 shadow-sm transition-all duration-200;
+}
+
+.station-card:hover {
+    @apply shadow-md border-slate-200;
+}
+
+/* Connector Badge */
+.connector-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+}
+
+/* Price Tag */
+.price-tag {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-md text-sm font-semibold;
+}
+
+/* Search Input */
+.search-input {
+    @apply w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500;
+}
+
+/* Filter Chip */
+.filter-chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 text-slate-700 rounded-full text-sm cursor-pointer transition-colors;
+}
+
+.filter-chip:hover {
+    @apply bg-slate-200;
+}
+
+.filter-chip.active {
+    @apply bg-indigo-600 text-white;
+}
+
+/* Toast Styles */
+[data-sonner-toast] {
+    @apply font-sans;
+}
+
+/* Debug wrapper */
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+    }
+}
+
+/* RTL Support */
+[dir="rtl"] .sidebar-item.active {
+    @apply border-r-0 border-l-2;
+}
